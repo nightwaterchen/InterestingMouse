@@ -1,0 +1,25 @@
+# Text files are stored with LF in the repository; the working tree follows each
+# machine's own Git settings unless a rule below says otherwise.
+* text=auto
+
+# Windows command scripts need CRLF to run reliably.
+*.cmd text eol=crlf
+*.bat text eol=crlf
+
+# Binary assets.
+*.png  binary
+*.jpg  binary
+*.jpeg binary
+*.webp binary
+*.gif  binary
+*.ico  binary
+*.glb  binary
+*.bin  binary
+*.bgra binary
+
+# Lock file: keep diffs out of the way.
+Cargo.lock -diff
+
+# Vendored or generated content, excluded from language statistics.
+rust/licenses/**     linguist-vendored -whitespace
+rust/assets/**/*.json linguist-generated

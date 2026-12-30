@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<title>三渲二烘帧</title>
+<!-- 无界面烘帧页：bake.py 起 tools/toon-fit/serve.py + 无界面 Chrome 打开这页，按地址栏参数把卡通手光标主题的全部片段逐帧画出来，
+     每帧一张透明 PNG POST 回服务的输出目录（/__save），最后写 meta.json、done.json；出错写 error.txt。脚本载入顺序照动效台。 -->
+<body style="margin:0;background:transparent">
+<script>
+'use strict';
+// 任何一步出错都写 error.txt，bake.py 看到就停。
+window.__bakeFail = (e) => {
+  if (window.__bakeFailed) return; window.__bakeFailed = true;
+  document.title = 'error ' + (e && e.message || e);
+  fetch('/__save?name=error.txt', { method: 'POST', body: String(e && e.stack || e) });
+};
+addEventListener('error', e => window.__bakeFail(e.error || e.message));
+addEventListener('unhandledrejection', e => window.__bakeFail(e.reason));
+</script>
+<script src="../../hand-toon-fit.js"></script>
+<script src="../../hand-toon-poses.js"></script>
+<script src="../../hand-toon.js"></script>
+<script src="../../hand-toon-gl.js"></script>
+<script src="../../hand-toon-switch.js"></script>
+<script src="../../hand-toon-fx.js"></script>
+<script src="../../hand-toon-states.js"></script>
+<script src="bake.js"></script>
+</body>
+</html>

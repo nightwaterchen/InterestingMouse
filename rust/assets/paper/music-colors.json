@@ -1,0 +1,152 @@
+{
+  "disc": [
+    {
+      "value": "Default",
+      "flag": 0,
+      "name": "\u9752",
+      "argb": 4281126112
+    },
+    {
+      "value": "Blue",
+      "flag": 1,
+      "name": "\u84DD",
+      "argb": 4281693424
+    },
+    {
+      "value": "Violet",
+      "flag": 2,
+      "name": "\u7D2B",
+      "argb": 4287251179
+    },
+    {
+      "value": "Magenta",
+      "flag": 3,
+      "name": "\u54C1\u7EA2",
+      "argb": 4293278912
+    },
+    {
+      "value": "Red",
+      "flag": 4,
+      "name": "\u7EA2",
+      "argb": 4293934658
+    },
+    {
+      "value": "Orange",
+      "flag": 5,
+      "name": "\u6A59",
+      "argb": 4294285875
+    },
+    {
+      "value": "Green",
+      "flag": 6,
+      "name": "\u7EFF",
+      "argb": 4281324658
+    },
+    {
+      "value": "Graphite",
+      "flag": 7,
+      "name": "\u77F3\u58A8",
+      "argb": 4288193706
+    }
+  ],
+  "burst": [
+    {
+      "value": "Cyan",
+      "flag": 1,
+      "name": "\u9752",
+      "argb": 4282829045
+    },
+    {
+      "value": "Blue",
+      "flag": 2,
+      "name": "\u84DD",
+      "argb": 4281490150
+    },
+    {
+      "value": "Violet",
+      "flag": 4,
+      "name": "\u7D2B",
+      "argb": 4283707080
+    },
+    {
+      "value": "Magenta",
+      "flag": 8,
+      "name": "\u54C1\u7EA2",
+      "argb": 4291636384
+    },
+    {
+      "value": "Pink",
+      "flag": 16,
+      "name": "\u7C89",
+      "argb": 4294926514
+    },
+    {
+      "value": "Orange",
+      "flag": 32,
+      "name": "\u6A59",
+      "argb": 4294940230
+    },
+    {
+      "value": "Gold",
+      "flag": 64,
+      "name": "\u91D1",
+      "argb": 4294959726
+    },
+    {
+      "value": "Green",
+      "flag": 128,
+      "name": "\u7EFF",
+      "argb": 4280199780
+    }
+  ],
+  "rings": [
+    {
+      "value": "Default",
+      "flag": 0,
+      "name": "\u7EA2",
+      "argb": 4294908442
+    },
+    {
+      "value": "Orange",
+      "flag": 1,
+      "name": "\u6A59",
+      "argb": 4294935834
+    },
+    {
+      "value": "Gold",
+      "flag": 2,
+      "name": "\u91D1",
+      "argb": 4294955290
+    },
+    {
+      "value": "Green",
+      "flag": 3,
+      "name": "\u7EFF",
+      "argb": 4279959341
+    },
+    {
+      "value": "Cyan",
+      "flag": 4,
+      "name": "\u9752",
+      "argb": 4279954687
+    },
+    {
+      "value": "Blue",
+      "flag": 5,
+      "name": "\u84DD",
+      "argb": 4279918591
+    },
+    {
+      "value": "Violet",
+      "flag": 6,
+      "name": "\u7D2B",
+      "argb": 4286913279
+    },
+    {
+      "value": "Magenta",
+      "flag": 7,
+      "name": "\u54C1\u7EA2",
+      "argb": 4294908652
+    }
+  ]
+}

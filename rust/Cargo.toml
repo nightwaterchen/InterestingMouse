@@ -1,0 +1,72 @@
+[package]
+name = "interestingmouse-rs"
+version = "1.0.0"
+edition = "2021"
+rust-version = "1.99"
+description = "Animated pointers, desktop reveal and music widgets for Windows"
+license = "GPL-3.0-only"
+publish = false
+build = "build.rs"
+
+[features]
+default = ["full"]
+full = []
+
+[[bin]]
+name = "InterestingMouse-Rust"
+path = "src/main.rs"
+required-features = ["full"]
+
+[[bin]]
+name = "InterestingMouse-Lite"
+path = "src/lite_main.rs"
+
+[[example]]
+name = "diagnostics_probe"
+required-features = ["full"]
+
+[[example]]
+name = "migration_checks"
+required-features = ["full"]
+
+[[example]]
+name = "pointer-gallery"
+required-features = ["full"]
+
+[dependencies]
+base64 = "0.23"
+percent-encoding = "2.3"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+flate2 = "1.1"
+tracelogging = "=1.2.4"
+image = { version = "0.25", default-features = false, features = ["png", "jpeg"] }
+windows-core = "=0.62.2"
+windows = { version = "=0.62.2", features = [
+  "Foundation", "Foundation_Collections", "Media", "Media_Control", "Storage_Streams",
+  "Graphics_Capture", "Graphics_DirectX", "Graphics_DirectX_Direct3D11", "Graphics_Imaging",
+  "Win32_Foundation", "Win32_Devices_Display", "Win32_Graphics_Gdi", "Win32_Graphics_GdiPlus", "Win32_Graphics_Dwm",
+  "Win32_Graphics_Direct3D", "Win32_Graphics_Direct3D11", "Win32_Graphics_Dxgi", "Win32_Graphics_Dxgi_Common",
+  "Win32_Media_Audio", "Win32_Media_Multimedia", "Win32_Security", "Win32_Security_Authorization", "Win32_Security_Cryptography",
+  "Win32_Storage_FileSystem", "Win32_System_Com", "Win32_System_Com_StructuredStorage", "Win32_System_Ole", "Win32_System_LibraryLoader",
+  "Win32_System_Registry", "Win32_System_TaskScheduler", "Win32_System_Threading", "Win32_System_Variant",
+  "Win32_System_Diagnostics_ToolHelp", "Win32_System_ProcessStatus", "Win32_System_WinRT",
+  "Win32_System_WinRT_Direct3D11", "Win32_System_WinRT_Graphics_Capture",
+  "Win32_UI_Accessibility", "Win32_UI_Controls", "Win32_UI_Controls_Dialogs", "Win32_UI_HiDpi",
+  "Win32_UI_Input_KeyboardAndMouse", "Win32_UI_Shell", "Win32_UI_Shell_Common", "Win32_UI_WindowsAndMessaging"
+] }
+
+[build-dependencies]
+serde_json = "1.0"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = "debuginfo"
+
+# Keep symbols for our own optimized code, without rebuilding dependency symbols.
+[profile.release.package.interestingmouse-rs]
+debug = 1
+strip = "none"
+

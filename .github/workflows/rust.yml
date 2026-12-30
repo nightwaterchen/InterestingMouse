@@ -1,0 +1,89 @@
+name: Rust
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "rust/**"
+      - ".github/workflows/rust.yml"
+  pull_request:
+    paths:
+      - "rust/**"
+      - ".github/workflows/rust.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: rust-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    # build.rs needs the Windows SDK's rc.exe, so this only builds on Windows.
+    runs-on: windows-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: rust
+    steps:
+      - uses: actions/checkout@v4
+
+      # rustup reads rust/rust-toolchain.toml and installs the pinned toolchain.
+      - name: Show toolchain
+        run: rustup show
+
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            rust/target
+          key: rust-${{ runner.os }}-${{ hashFiles('rust/rust-toolchain.toml', 'rust/Cargo.lock') }}
+
+      - name: Check Lite
+        run: cargo check --all-targets --locked --no-default-features
+
+      - name: Lite unit tests
+        run: cargo test --lib --locked --no-default-features
+
+      - name: Check
+        run: cargo check --all-targets --locked
+
+      # Tests that need a real desktop, media session or window are #[ignore]d
+      # and are run by hand; see the module notes under rust/docs.
+      - name: Unit tests
+        run: cargo test --lib --locked
+
+  performance:
+    if: github.event_name == 'pull_request'
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Measure base and candidate in the same runner
+        shell: pwsh
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          $results = Join-Path $env:RUNNER_TEMP 'interestingmouse-perf'
+          $base = Join-Path $env:RUNNER_TEMP 'interestingmouse-perf-base'
+          $env:CARGO_TARGET_DIR = Join-Path $results 'target'
+          $env:TEMP = Join-Path $results 'temp'
+          $env:TMP = $env:TEMP
+          New-Item -ItemType Directory -Path $env:TEMP -Force | Out-Null
+          git worktree add --detach $base $env:BASE_SHA
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if (!(Test-Path (Join-Path $base 'rust/src/media/widget_transition_probe.rs'))) {
+            Write-Host 'Base branch predates the common cover-transition probes.'
+            exit 0
+          }
+          python rust/tools/performance_report.py run --repo $base --output (Join-Path $results 'base.json')
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python rust/tools/performance_report.py run --repo . --output (Join-Path $results 'candidate.json')
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python rust/tools/performance_report.py compare (Join-Path $results 'base.json') (Join-Path $results 'candidate.json')
+          exit $LASTEXITCODE

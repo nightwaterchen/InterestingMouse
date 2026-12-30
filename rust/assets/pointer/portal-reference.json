@@ -1,0 +1,1 @@
+[{"name":"forming","spark":0.8,"circle":0.55,"ring":0,"opacity":1,"time":1.35,"formation":0.8,"reveal":0},{"name":"formed","spark":1,"circle":1,"ring":1,"opacity":1,"time":3.5,"formation":2,"reveal":0.8},{"name":"fading","spark":1,"circle":1,"ring":1,"opacity":0.4,"time":5.2,"formation":3,"reveal":2}]

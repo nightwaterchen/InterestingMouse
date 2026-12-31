@@ -2,7 +2,7 @@
 
 > 按住快捷键，直接在鼠标周围产生桌面透视并操作桌面。
 
-![桌面透视演示](docs/desktop-peek.gif)
+<a href="docs/desktop-peek.gif?raw=true"><picture><source type="image/webp" srcset="docs/desktop-peek.webp"><img src="docs/desktop-peek.gif" alt="桌面透视演示" width="800"></picture></a>
 
 有时候电脑上打开了许多界面铺满屏幕，想点一下桌面图标往往得最小化一堆窗口；如果直接按「显示桌面」，再打开新软件时原本排好的窗口布局又全乱了。**更有趣的鼠标**可以让你在不关闭、不最小化任何窗口的情况下直接操作桌面。
 
@@ -10,7 +10,7 @@
 
 > ps：围绕功能我顺手做了一些有点怪异的小创意，希望你不会太讨厌。如果只想要透视，包里也带了**轻量版**可以随时一键切换。
 
-![功能快切演示](docs/feature-showcase.gif)
+<a href="docs/feature-showcase.gif?raw=true"><picture><source type="image/webp" srcset="docs/feature-showcase.webp"><img src="docs/feature-showcase.gif" alt="功能快切演示" width="800"></picture></a>
 
 ---
 
